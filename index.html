@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Auréra | Enviar información</title>
+
+  <!-- Tipografía femenina -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #fde2ec, #f9c5d1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .box {
+      background: #ffffff;
+      padding: 30px;
+      width: 100%;
+      max-width: 460px;
+      border-radius: 25px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      text-align: center;
+      color: #b3005e;
+      margin-bottom: 8px;
+      font-size: 28px;
+    }
+
+    .descripcion {
+      text-align: center;
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 25px;
+      line-height: 1.6;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 14px;
+      border-radius: 12px;
+      border: 1px solid #f1b6c8;
+      font-size: 14px;
+      background: #fff7fa;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #e6007e;
+      background: #ffffff;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      border-radius: 30px;
+      border: none;
+      background: linear-gradient(135deg, #e6007e, #ff5fa2);
+      color: white;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(230,0,126,0.35);
+    }
+
+    .nota {
+      font-size: 12px;
+      text-align: center;
+      color: #777;
+      margin-top: 15px;
+    }
+
+    .corazon {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 10px;
+      color: #e6007e;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>Auréra</h2>
+
+  <p class="descripcion">
+    Productos diseñados para realzar la belleza natural de la mujer,
+    combinando calidad, estilo y cuidado.  
+    Cada detalle está pensado para brindar confianza, bienestar
+    y un toque de elegancia en el día a día.
+  </p>
+
+  <input id="nombre" type="text" placeholder="Nombre" required>
+  <input id="apellido" type="text" placeholder="Apellido" required>
+  <input id="correo" type="email" placeholder="Correo electrónico" required>
+  <input id="celular" type="tel" placeholder="Número de celular" required>
+  <input id="direccion" type="text" placeholder="Dirección" required>
+
+  <button onclick="enviarInformacion()">Enviar información para recibir tu pedido 💕</button>
+
+  <p class="nota">
+    Al enviar tu información, nos comunicaremos contigo
+    para confirmar tu pedido 💌
+  </p>
+
+  <div class="corazon">♡</div>
+</div>
+
+<script>
+function enviarInformacion() {
+  const numeroWhatsApp = "573002402960";
+
+  const nombre = document.getElementById("nombre").value;
+  const apellido = document.getElementById("apellido").value;
+  const correo = document.getElementById("correo").value;
+  const celular = document.getElementById("celular").value;
+  const direccion = document.getElementById("direccion").value;
+
+  const mensaje = encodeURIComponent(
+    "Hola 💕 quiero enviar mi información para recibir mi pedido\n\n" +
+    "Marca: Auréra\n" +
+    "Nombre: " + nombre + " " + apellido + "\n" +
+    "Correo: " + correo + "\n" +
+    "Celular: " + celular + "\n" +
+    "Dirección: " + direccion
+  );
+
+  window.location.href =
+    "https://wa.me/" + numeroWhatsApp + "?text=" + mensaje;
+}
+</script>
+
+</body>
+</html>
